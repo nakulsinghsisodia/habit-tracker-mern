@@ -53,10 +53,10 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-transparent">
+    <div className="min-h-screen bg-transparent flex flex-col">
       {user && <Navbar />}
 
-      <main className={user ? "pt-20 px-8" : "p-0"}>
+      <main className={`flex-1 ${user ? "pt-20 px-8" : "p-0"}`}>
         <Routes>
           <Route path="/" element={<Navigate to="/dashboard" />} />
 
@@ -105,6 +105,10 @@ function App() {
           />
         </Routes>
       </main>
+
+      <footer className="mt-auto py-4 px-4 text-center text-xs text-slate-500 border-t border-slate-100/80 bg-slate-50/80">
+        Developed by Nakul Singh Sisodia
+      </footer>
     </div>
   );
 }
