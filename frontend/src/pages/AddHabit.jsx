@@ -50,16 +50,16 @@ function AddHabit({ habits, setHabits }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 sm:px-6 py-8 w-full">
+    <div className="min-h-screen bg-slate-50 px-3 sm:px-6 py-6 sm:py-8 w-full overflow-x-hidden">
       <div className="max-w-2xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center justify-between">
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight break-words">
             Create a New Habit ✨
           </h1>
           <p className="text-slate-500 mt-2 text-base">Design your routine for a better tomorrow.</p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-10">
+        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 p-5 sm:p-10">
           <div className="space-y-6">
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-2">Habit Name</label>
@@ -130,7 +130,7 @@ function AddHabit({ habits, setHabits }) {
                 <label className="block text-sm font-semibold text-slate-700">Target Days</label>
                 <div className="text-xs text-slate-500">{selectedDays.length}/7 Selected</div>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
                 {days.map((day) => {
                   const isSelected = selectedDays.includes(day);
                   return (
@@ -138,7 +138,7 @@ function AddHabit({ habits, setHabits }) {
                       key={day}
                       type="button"
                       onClick={() => toggleDay(day)}
-                      className={`flex-1 min-w-[50px] sm:min-w-[70px] py-2.5 rounded-xl text-sm font-bold transition-all transform ${
+                      className={`sm:flex-1 sm:min-w-[70px] py-2.5 rounded-xl text-sm font-bold transition-all transform ${
                         isSelected
                           ? "text-white shadow-md shadow-indigo-500/20 scale-[1.02]"
                           : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
@@ -152,18 +152,20 @@ function AddHabit({ habits, setHabits }) {
               </div>
             </div>
 
-            <div className="pt-6 mt-6 flex gap-4">
+            <div className="pt-6 mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
               <button
+                type="button"
                 onClick={addHabit}
-                className="flex-1 bg-indigo-600 outline-none hover:bg-indigo-700 text-white py-3.5 rounded-xl font-semibold shadow-sm hover:shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
+                className="w-full sm:flex-1 bg-indigo-600 outline-none hover:bg-indigo-700 text-white py-3.5 rounded-xl font-semibold shadow-sm hover:shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5 min-h-[48px]"
               >
-                <Save className="w-5 h-5" /> Save Habit
+                <Save className="w-5 h-5 shrink-0" /> Save Habit
               </button>
               <button
+                type="button"
                 onClick={() => navigate("/habits")}
-                className="px-6 py-3.5 rounded-xl font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto sm:min-w-[7.5rem] py-3.5 px-6 rounded-xl font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all flex items-center justify-center gap-2 min-h-[48px]"
               >
-                <X className="w-5 h-5" /> Cancel
+                <X className="w-5 h-5 shrink-0" /> Cancel
               </button>
             </div>
 
